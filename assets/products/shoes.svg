@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="shoes">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5f3ff"/>
+      <stop offset="1" stop-color="#ddd6fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="330" cy="60" r="46" fill="#ffffff" opacity="0.35"/>
+  <circle cx="60" cy="250" r="56" fill="#ffffff" opacity="0.28"/>
+  <path d="M96 150c0-14 12-22 26-22l34 4c10 12 26 22 44 26l38 12c10 4 16 12 16 22v8H96z" fill="#5b21b6"/>
+   <path d="M96 200h158v10a8 8 0 0 1-8 8H104a8 8 0 0 1-8-8z" fill="#ede9fe"/>
+   <path d="M150 140l12 20M170 144l12 20M190 150l12 18" stroke="#ede9fe" stroke-width="6" stroke-linecap="round"/>
+</svg>

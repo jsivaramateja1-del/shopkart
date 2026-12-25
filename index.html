@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ShopKart — an e-commerce demo with a product catalogue, search, shopping cart and checkout." />
+  <title>ShopKart — Online Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=1" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#/shop" aria-label="ShopKart home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30">
+            <rect width="32" height="32" rx="9" fill="url(#skGrad)" />
+            <path d="M8 11h16l-1.6 11.5a2 2 0 0 1-2 1.7H11.6a2 2 0 0 1-2-1.7z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M12 11V9a4 4 0 0 1 8 0v2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="skGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f97316" />
+                <stop offset="1" stop-color="#ea580c" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-name">ShopKart</span>
+      </a>
+
+      <form class="search" id="searchForm" role="search">
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <input type="search" id="searchInput" placeholder="Search products or categories" aria-label="Search products" autocomplete="off" />
+      </form>
+
+      <nav class="topnav" aria-label="Main">
+        <a href="#/shop" class="nav-link" data-nav="shop">Shop</a>
+        <a href="#/orders" class="nav-link" data-nav="orders">Orders</a>
+        <a href="#/cart" class="cart-btn" id="cartBtn" aria-label="Open cart, 0 items">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ SHOP ============ -->
+    <section class="view" id="viewShop">
+      <div class="container">
+        <div class="shop-hero">
+          <div>
+            <h1>Everyday essentials, <span class="grad">one cart away</span>.</h1>
+            <p class="lead">Twelve products across electronics, accessories, fashion and home — free delivery on orders over ₹999.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="chips" id="categoryChips" role="group" aria-label="Filter by category"></div>
+          <div class="toolbar-right">
+            <span class="result-count" id="resultCount" role="status" aria-live="polite"></span>
+            <label class="sr-only" for="sortSelect">Sort products</label>
+            <select id="sortSelect" class="select">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="rating">Top rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+
+        <div class="empty-state" id="noProducts" hidden>
+          <h2>No products found</h2>
+          <p>Try a different search term or clear the filters.</p>
+          <button class="btn btn-primary" type="button" id="clearFilters">Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CART ============ -->
+    <section class="view" id="viewCart" hidden>
+      <div class="container">
+        <h2 class="view-title">Your cart</h2>
+
+        <div class="cart-layout" id="cartLayout">
+          <ul class="cart-list" id="cartList"></ul>
+
+          <aside class="summary" aria-label="Order summary">
+            <h3 class="summary-title">Order summary</h3>
+            <dl class="summary-rows">
+              <div><dt>Subtotal</dt><dd id="cartSubtotal">₹0</dd></div>
+              <div><dt>Delivery</dt><dd id="cartShipping">₹0</dd></div>
+              <div class="summary-total"><dt>Total</dt><dd id="cartTotal">₹0</dd></div>
+            </dl>
+            <p class="summary-note" id="freeShipNote"></p>
+            <a href="#/checkout" class="btn btn-primary btn-block" id="checkoutBtn">Proceed to checkout</a>
+            <a href="#/shop" class="btn btn-ghost btn-block">Continue shopping</a>
+          </aside>
+        </div>
+
+        <div class="empty-state" id="cartEmpty" hidden>
+          <h2>Your cart is empty</h2>
+          <p>Add a product and it will show up here.</p>
+          <a href="#/shop" class="btn btn-primary">Browse products</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHECKOUT ============ -->
+    <section class="view" id="viewCheckout" hidden>
+      <div class="container">
+        <h2 class="view-title">Checkout</h2>
+
+        <div class="checkout-layout">
+          <form class="checkout-form" id="checkoutForm" novalidate>
+            <fieldset class="fieldset">
+              <legend>Delivery details</legend>
+
+              <div class="field">
+                <label for="ckName">Full name</label>
+                <input id="ckName" name="name" type="text" autocomplete="name" placeholder="Aarav Sharma" />
+                <p class="field-error" id="ckNameError" role="alert"></p>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="ckEmail">Email</label>
+                  <input id="ckEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+                  <p class="field-error" id="ckEmailError" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="ckPhone">Phone</label>
+                  <input id="ckPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" />
+                  <p class="field-error" id="ckPhoneError" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="ckAddress">Address</label>
+                <textarea id="ckAddress" name="address" rows="3" placeholder="House no, street, area"></textarea>
+                <p class="field-error" id="ckAddressError" role="alert"></p>
+              </div>
+
+              <div class="field-row three">
+                <div class="field">
+                  <label for="ckCity">City</label>
+                  <input id="ckCity" name="city" type="text" placeholder="Hyderabad" />
+                  <p class="field-error" id="ckCityError" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="ckState">State</label>
+                  <input id="ckState" name="state" type="text" placeholder="Telangana" />
+                  <p class="field-error" id="ckStateError" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="ckPin">PIN code</label>
+                  <input id="ckPin" name="pincode" type="text" inputmode="numeric" placeholder="500001" maxlength="6" />
+                  <p class="field-error" id="ckPinError" role="alert"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="fieldset">
+              <legend>Payment method</legend>
+              <label class="pay-option">
+                <input type="radio" name="payment" value="Cash on delivery" checked />
+                <span>Cash on delivery</span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="payment" value="Card (demo)" />
+                <span>Card (demo — no real payment)</span>
+              </label>
+            </fieldset>
+
+            <div class="checkout-actions">
+              <button class="btn btn-primary btn-lg" type="submit" id="placeOrderBtn">Place order</button>
+              <a href="#/cart" class="btn btn-ghost">Back to cart</a>
+            </div>
+          </form>
+
+          <aside class="summary" aria-label="Order summary">
+            <h3 class="summary-title">Order summary</h3>
+            <ul class="checkout-items" id="checkoutItems"></ul>
+            <dl class="summary-rows">
+              <div><dt>Subtotal</dt><dd id="ckSubtotal">₹0</dd></div>
+              <div><dt>Delivery</dt><dd id="ckShipping">₹0</dd></div>
+              <div class="summary-total"><dt>Total</dt><dd id="ckTotal">₹0</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ORDER CONFIRMATION ============ -->
+    <section class="view" id="viewConfirm" hidden>
+      <div class="container narrow">
+        <div class="confirm-card">
+          <span class="confirm-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h2>Order placed!</h2>
+          <p class="confirm-sub" id="confirmSub"></p>
+
+          <div class="confirm-box" id="confirmBox"></div>
+
+          <div class="confirm-actions">
+            <a href="#/orders" class="btn btn-primary">View my orders</a>
+            <a href="#/shop" class="btn btn-ghost">Continue shopping</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ORDERS ============ -->
+    <section class="view" id="viewOrders" hidden>
+      <div class="container narrow">
+        <h2 class="view-title">My orders</h2>
+        <div id="ordersList"></div>
+
+        <div class="empty-state" id="ordersEmpty" hidden>
+          <h2>No orders yet</h2>
+          <p>Once you place an order it will appear here.</p>
+          <a href="#/shop" class="btn btn-primary">Start shopping</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">ShopKart — a front-end demo store. Cart and orders are saved in this browser only.</p>
+      <p class="build-stamp">v1.0 · built 25 Dec 2026</p>
+    </div>
+  </footer>
+
+  <!-- ============ PRODUCT QUICK VIEW ============ -->
+  <div class="modal" id="productModal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close product details">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/products.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

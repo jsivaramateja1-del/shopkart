@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="headphones">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef2ff"/>
+      <stop offset="1" stop-color="#c7d2fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="330" cy="60" r="46" fill="#ffffff" opacity="0.35"/>
+  <circle cx="60" cy="250" r="56" fill="#ffffff" opacity="0.28"/>
+  <path d="M60 160v-20a60 60 0 0 1 120 0v20" fill="none" stroke="#4338ca" stroke-width="10" stroke-linecap="round"/>
+   <rect x="42" y="150" width="34" height="60" rx="16" fill="#4338ca"/>
+   <rect x="164" y="150" width="34" height="60" rx="16" fill="#4338ca"/>
+</svg>
